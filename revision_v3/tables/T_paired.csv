@@ -1,0 +1,17 @@
+Comparison,Metric,Mean diff,95% CI,t-test p,Wilcoxon p,Cohen dz,TOST p (±0.01),Equivalent
+main_fup − main_static,f1,+0.0005,-0.0017 to +0.0028,0.601,0.492,+0.17,< 0.001,yes
+main_fup − main_static,pr_auc,+0.0006,-0.0009 to +0.0021,0.408,0.432,+0.27,< 0.001,yes
+main_aup − main_static,f1,+0.0006,-0.0014 to +0.0026,0.529,0.492,+0.21,< 0.001,yes
+main_aup − main_static,pr_auc,-0.0002,-0.0025 to +0.0021,0.857,0.770,-0.06,< 0.001,yes
+main_aup − main_fup,f1,+0.0000,-0.0013 to +0.0014,0.945,0.846,+0.02,< 0.001,yes
+main_aup − main_fup,pr_auc,-0.0008,-0.0026 to +0.0010,0.354,0.193,-0.31,< 0.001,yes
+base_fedprox − main_static,f1,+0.0002,-0.0023 to +0.0027,0.836,1.000,+0.07,< 0.001,yes
+base_fedprox − main_static,pr_auc,+0.0039,+0.0023 to +0.0055,0.000,0.002,+1.80,< 0.001,yes
+base_scaffold − main_static,f1,+0.0005,-0.0022 to +0.0032,0.702,0.492,+0.12,< 0.001,yes
+base_scaffold − main_static,pr_auc,+0.0013,-0.0003 to +0.0028,0.095,0.105,+0.59,< 0.001,yes
+base_recdp_ac − base_static_cw,f1,-0.0612,-0.0665 to -0.0559,0.000,0.002,-8.25,1.000,no
+base_recdp_ac − base_static_cw,pr_auc,-0.0480,-0.0506 to -0.0454,0.000,0.002,-13.22,1.000,no
+base_recdp_ac − base_recdp,f1,-0.0026,-0.0069 to +0.0018,0.217,0.275,-0.42,0.002,yes
+base_recdp_ac − base_recdp,pr_auc,-0.0022,-0.0051 to +0.0007,0.122,0.105,-0.54,< 0.001,yes
+base_recdp_ac − main_aup,f1,-0.0632,-0.0670 to -0.0593,0.000,0.002,-11.73,1.000,no
+base_recdp_ac − main_aup,pr_auc,-0.0397,-0.0416 to -0.0378,0.000,0.002,-15.27,1.000,no

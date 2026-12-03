@@ -1,0 +1,73 @@
+{
+ "init_B1_none_z0": {
+  "hba1c_median_abs_err": 0.0,
+  "glucose_median_abs_err": 0.0,
+  "record_recovered_rate": 1.0
+ },
+ "init_B1_heuristic_z1.0": {
+  "hba1c_median_abs_err": 0.000303808593041739,
+  "glucose_median_abs_err": 0.01221475331785827,
+  "record_recovered_rate": 1.0
+ },
+ "init_B1_heuristic_z100.0": {
+  "hba1c_median_abs_err": 0.03548272834757246,
+  "glucose_median_abs_err": 1.2011385173267952,
+  "record_recovered_rate": 0.53
+ },
+ "init_B1_recdp_z0.5": {
+  "hba1c_median_abs_err": 0.783080519317972,
+  "glucose_median_abs_err": 27.508646915453447,
+  "record_recovered_rate": 0.0
+ },
+ "init_B1_recdp_z1.0": {
+  "hba1c_median_abs_err": 0.7552008691910459,
+  "glucose_median_abs_err": 29.38220491865956,
+  "record_recovered_rate": 0.0
+ },
+ "init_batch8_none": {
+  "record_recovered_rate": 0.0
+ },
+ "init_batch64_none": {
+  "record_recovered_rate": 0.0
+ },
+ "trained_B1_none_z0": {
+  "hba1c_median_abs_err": 0.0,
+  "glucose_median_abs_err": 0.0,
+  "record_recovered_rate": 0.9433333333333334
+ },
+ "trained_B1_heuristic_z1.0": {
+  "hba1c_median_abs_err": 0.3928851439135721,
+  "glucose_median_abs_err": 16.063749703041413,
+  "record_recovered_rate": 0.35
+ },
+ "trained_B1_heuristic_z100.0": {
+  "hba1c_median_abs_err": 0.47023004100517035,
+  "glucose_median_abs_err": 18.810893516175888,
+  "record_recovered_rate": 0.23666666666666666
+ },
+ "trained_B1_recdp_z0.5": {
+  "hba1c_median_abs_err": 0.7510007866995745,
+  "glucose_median_abs_err": 30.69778480364632,
+  "record_recovered_rate": 0.0
+ },
+ "trained_B1_recdp_z1.0": {
+  "hba1c_median_abs_err": 0.6814573230637526,
+  "glucose_median_abs_err": 27.643592213918645,
+  "record_recovered_rate": 0.0
+ },
+ "trained_batch8_none": {
+  "record_recovered_rate": 0.855
+ },
+ "trained_batch64_none": {
+  "record_recovered_rate": 0.43
+ },
+ "trained_epoch_update_n64": {
+  "record_recovered_rate": 0.5
+ },
+ "trained_epoch_update_n512": {
+  "record_recovered_rate": 0.3
+ },
+ "trained_epoch_update_n4096": {
+  "record_recovered_rate": 0.2
+ }
+}

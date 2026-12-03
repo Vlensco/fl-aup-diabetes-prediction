@@ -1,0 +1,7 @@
+Method,Local time RS_01 (s/round),Local time RS_02 (s/round),Aggregation (ms/round),Total 50 rounds (s),Upload per client per round (KB),"Total traffic 50 rounds, 2 clients (MB)"
+static,0.23,0.28,0.2,26,16.6,3.25
+fup,0.24,0.29,0.4,27,16.6,3.25
+aup,0.23,0.27,0.5,25,16.6,3.25
+fedprox,0.27,0.34,0.2,31,16.6,3.25
+scaffold,0.25,0.32,0.3,29,16.6,3.25
+recdp_ac,0.23,0.25,0.1,25,16.7,3.25
