@@ -137,4 +137,4 @@ The folder [`experiments/`](experiments/) contains the simulator, configurations
 
 ## Supplementary Material
 
-Supplementary Tables S1–S14 and Figures S1–S6 of the article are in [`supplementary/`](supplementary/).
+Supplementary Tables S1–S15 and Figures S1–S7 of the article are in [`supplementary/`](supplementary/).
