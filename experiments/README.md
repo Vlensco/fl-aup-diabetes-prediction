@@ -1,4 +1,4 @@
-# Revision experiments (manuscript R2)
+# Experiments of the article
 
 This folder contains everything needed to reproduce the tables and figures of the revised manuscript.
 The original Flask/TensorFlow prototype in the repository root is unchanged.

@@ -132,7 +132,7 @@ If you use this code, please cite the paper (citation details will be added afte
 
 ## Revision experiments (R2)
 
-The folder [`revision_v3/`](revision_v3/) contains the simulator, configurations, run-level results, tables, and figures used in the revised manuscript (10-seed statistics, 5–20 hospitals, record-level differential privacy with RDP accounting, FedProx/SCAFFOLD/DP-FedAvg baselines, privacy attacks, calibration, and external validation on NHANES 2017–2018).
+The folder [`experiments/`](experiments/) contains the simulator, configurations, run-level results, tables, and figures used in the revised manuscript (10-seed statistics, 5–20 hospitals, record-level differential privacy with RDP accounting, FedProx/SCAFFOLD/DP-FedAvg baselines, privacy attacks, calibration, and external validation on NHANES 2017–2018).
 
 
 ## Supplementary Material
