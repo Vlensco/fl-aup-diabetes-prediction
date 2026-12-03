@@ -61,3 +61,11 @@ python recon.py && python descriptive.py
 python build_nhanes.py <folder with NHANES XPT files>
 python make_results.py && python make_figs.py && python fig1.py
 ```
+
+## Multi-source federation with secondary data (R3)
+
+`multisource.py` federates the Kaggle data with two independent NHANES cycles (2017–2018 and 2021–2023;
+build them with `build_nhanes.py <folder> J nhanes1718.csv` and `build_nhanes.py <folder> L nhanes2123.csv`)
+using the five shared variables. It runs K = 3/5/10/20 federations, a centralized reference, local-only models,
+and leave-one-source-out runs (5 seeds each) and writes per-source metrics, including site-specific thresholds,
+to `results_ms/`. `fig_ms.py` redraws Fig. 7 with these federations.
