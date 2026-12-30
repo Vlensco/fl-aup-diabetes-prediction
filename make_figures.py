@@ -1,14 +1,15 @@
 """
-Regenerates the result figures of the paper from the CSV/JSON files in results/.
+Regenerates the five-seed figures of the original prototype from the CSV/JSON files in results/.
 
-    Fig. 3  figures/figure_threshold_sweep_validation.png
+    figures/figure_threshold_sweep_validation.png
             Precision, recall, and F1-score across decision thresholds on the validation set
-    Fig. 5  figures/figure_validation_f1_loss_rounds.png
+    figures/figure_validation_f1_loss_rounds.png
             Validation F1-score (threshold 0.50) and log loss of the aggregated global models per round
-    Fig. 6  figures/figure_update_norm_clipping.png
+    figures/figure_update_norm_clipping.png
             Client update norms and clipping behavior across communication rounds
 
-Fig. 2 and Fig. 4 are produced by Data_Preparation_Revised.ipynb.
+The class-distribution and centralized-reference figures are produced by Data_Preparation_Revised.ipynb.
+The figures of the paper are produced by the scripts in experiments/.
 
 All curves are the mean over the five seeds; shaded bands are ± one standard deviation.
 
@@ -85,7 +86,7 @@ for f in sorted(glob.glob(os.path.join(args.results, "summary_*_seed*.json"))):
         s = json.load(fh)
     selected[s["scenario"]].append(float(s["test_at_selected_threshold"]["threshold"]))
 
-# ------------------------------------------------------------------ Fig. 3: threshold sweep
+# ------------------------------------------------------------------ threshold sweep
 fig, axes = plt.subplots(1, 3, figsize=(12, 3.4), sharey=True)
 for ax, sc in zip(axes, SCENARIOS):
     d = sweeps[sweeps.scenario == sc]
@@ -108,7 +109,7 @@ p3 = os.path.join(args.out, "figure_threshold_sweep_validation.png")
 fig.savefig(p3, dpi=args.dpi, bbox_inches="tight")
 plt.close(fig)
 
-# ------------------------------------------------------------------ Fig. 5: validation F1 / loss per round
+# ------------------------------------------------------------------ validation F1 / loss per round
 glob_rounds = history[history.entity.isin(["INITIAL_GLOBAL", "AGGREGATED"]) & (history.eval_split == "validation")]
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6))
 for sc in SCENARIOS:
@@ -129,7 +130,7 @@ p5 = os.path.join(args.out, "figure_validation_f1_loss_rounds.png")
 fig.savefig(p5, dpi=args.dpi, bbox_inches="tight")
 plt.close(fig)
 
-# ------------------------------------------------------------------ Fig. 6: update norms and clipping
+# ------------------------------------------------------------------ update norms and clipping
 clients = history[history.entity.isin(["RS_01", "RS_02"])]
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6))
 

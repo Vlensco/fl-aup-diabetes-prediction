@@ -1,11 +1,11 @@
 # Experiments of the article
 
-This folder contains everything needed to reproduce the tables and figures of the revised manuscript.
+This folder contains everything needed to reproduce the tables and figures of the article.
 The original Flask/TensorFlow prototype in the repository root is unchanged.
 
 ## Why a simulator
 
-The reviewers asked for 10-seed statistics, 5–20 hospitals, formal DP accounting, extra baselines, and several
+The article needs 10-seed statistics, 5–20 hospitals, formal DP accounting, extra baselines, and several
 ablations (about 130 configurations). Running each of them through the HTTP prototype was not feasible, so
 `flsim.py` re-implements the same protocol in one process:
 
@@ -22,7 +22,7 @@ The simulator reproduces the prototype (STATIC test F1 0.8070 ± 0.0023 over 10 
 | key | method |
 |---|---|
 | `none` | STATIC (FedAvg, no protection) |
-| `fup`, `aup` | heuristic fixed / adaptive update perturbation of the first version (no formal guarantee) |
+| `fup`, `aup` | heuristic fixed / adaptive update perturbation (no formal guarantee) |
 | `cldp`, `cldp_ac` | client-level DP-FedAvg, fixed or adaptive clipping (Andrew et al.) |
 | `recdp`, `recdp_ac` | record-level DP-SGD inside each hospital, fixed bound or private adaptive bound (FL-AUP-DP) |
 | `alg=fedprox`, `alg=scaffold` | FedProx (mu = 0.01) and SCAFFOLD |

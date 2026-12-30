@@ -1,9 +1,9 @@
-"""Single-process federated learning simulator used for the FL-AUP revision experiments.
+"""Single-process federated learning simulator used for the FL-AUP experiments.
 
 It follows the protocol of federated_server.py / auto_client.py (MLP 15-64-32-1 with dropout 0.2/0.1,
 Glorot-uniform initialisation, Keras-style Adam lr=1e-3 eps=1e-7 whose state persists across rounds on each
 client, one local epoch with batch 64, FedAvg weighted by the number of real records, best round selected by
-validation F1 at 0.5, decision threshold selected on validation) and adds the methods requested by the reviewers.
+validation F1 at 0.5, decision threshold selected on validation) and adds the methods compared in the article.
 
 Several random seeds of one configuration are trained at the same time as a batch of independent models
 (leading axis M), which makes 10-seed experiments affordable on a CPU. All seeds are fully independent.
@@ -16,7 +16,7 @@ Privacy modes (cfg["priv"]):
   cldp_ac   : client-level DP-FedAvg with adaptive clipping of Andrew et al. (private quantile estimate)
   recdp     : record-level DP: DP-SGD inside each client (per-example clipping C, Poisson sampling)
   recdp_ac  : record-level DP with adaptive per-example clipping bound learned from a private quantile
-              estimate (FL-AUP-DP, the formal variant proposed in the revision)
+              estimate (FL-AUP-DP, the formally private variant)
 Algorithms (cfg["alg"]): fedavg, fedprox, scaffold.
 """
 import argparse

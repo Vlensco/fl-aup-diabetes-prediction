@@ -1,4 +1,4 @@
-"""Data loading, splitting, preprocessing and client partitioning for the FL-AUP revision experiments.
+"""Data loading, splitting, preprocessing and client partitioning for the FL-AUP experiments.
 
 The split reproduces Data_Preparation_Revised.ipynb exactly (seed 42, 70:10:20, stratified).
 """

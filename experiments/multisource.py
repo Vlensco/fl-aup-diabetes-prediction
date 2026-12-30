@@ -1,4 +1,4 @@
-"""Multi-source federated experiments with secondary data (reviewer A3, supervisor's suggestion).
+"""Multi-source federated experiments with secondary data.
 
 Hospitals are formed from three independent sources instead of one simulated dataset:
   Kaggle Diabetes Prediction Dataset (deduplicated, original 70/10/20 split),

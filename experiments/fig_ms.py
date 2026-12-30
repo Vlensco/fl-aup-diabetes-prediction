@@ -1,4 +1,4 @@
-"""Fig. 7 (revised): multi-hospital heatmap incl. multi-source secondary-data federations."""
+"""Fig. S3: multi-hospital heatmap incl. multi-source secondary-data federations."""
 import json, os
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt

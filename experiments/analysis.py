@@ -1,4 +1,4 @@
-"""Metrics, uncertainty, statistical tests, calibration and attack evaluation for the revision results."""
+"""Metrics, uncertainty, statistical tests, calibration and attack evaluation for the article results."""
 import json
 import os
 
