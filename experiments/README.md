@@ -38,7 +38,7 @@ Privacy accounting uses the RDP accountant of Google's `dp-accounting` package (
 | `cfg/g12.json`, `cfg/rest.json` | all configurations used in the paper |
 | `analysis.py` | metrics, bootstrap CIs, paired/TOST tests, calibration, membership inference |
 | `recon.py` | analytic gradient-reconstruction attack |
-| `descriptive.py` | Table 2 (descriptive statistics, tests, SMD) |
+| `descriptive.py` | Table S8 (descriptive statistics, tests, SMD) |
 | `build_nhanes.py` | external validation set from NHANES 2017–2018 (public CDC files) |
 | `make_results.py` | all tables (`tables/*.csv`) and `tables/summary.json` |
 | `make_figs.py`, `fig1.py` | all figures (600 dpi, `figs/`) |
@@ -62,10 +62,26 @@ python build_nhanes.py <folder with NHANES XPT files>
 python make_results.py && python make_figs.py && python fig1.py
 ```
 
-## Multi-source federation with secondary data (R3)
+## Multi-source federation with secondary data
 
 `multisource.py` federates the Kaggle data with two independent NHANES cycles (2017–2018 and 2021–2023;
 build them with `build_nhanes.py <folder> J nhanes1718.csv` and `build_nhanes.py <folder> L nhanes2123.csv`)
 using the five shared variables. It runs K = 3/5/10/20 federations, a centralized reference, local-only models,
 and leave-one-source-out runs (5 seeds each) and writes per-source metrics, including site-specific thresholds,
-to `results_ms/`. `fig_ms.py` redraws Fig. 7 with these federations.
+to `results_ms/`. `fig_ms.py` redraws Fig. S3 with these federations.
+
+## Figure numbers in the article
+
+File names keep the order in which the scripts write them. They correspond to the article as follows:
+
+| file in `figs/` | article | script |
+|---|---|---|
+| `fig1_architecture.png` | Fig. 1 | `fig1.py` |
+| `fig6_clipping.png` | Fig. 2 | `make_figs.py` |
+| `fig2_client_distribution.png` | Fig. S1 | `make_figs.py` |
+| `fig5_convergence.png` | Fig. S2 | `make_figs.py` |
+| `fig9_multiclient.png` | Fig. S3 | `fig_ms.py` |
+| `fig3_threshold_sweep.png` | Fig. S4 | `make_figs.py` |
+| `fig4_roc_pr.png` | Fig. S5 | `make_figs.py` |
+| `fig8_calibration.png` | Fig. S6 | `make_figs.py` |
+| `fig7_privacy_utility.png` | Fig. S7 | `make_figs.py` |

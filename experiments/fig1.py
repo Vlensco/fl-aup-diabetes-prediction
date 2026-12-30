@@ -1,41 +1,33 @@
-import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11})
-fig,ax=plt.subplots(figsize=(13,8.6)); ax.set_xlim(0,13); ax.set_ylim(0,8.6); ax.axis('off')
-def box(x,y,w,h,title,lines,fc,ec,tsize=12.5,sp=0.36):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.02,rounding_size=0.12',fc=fc,ec=ec,lw=1.6))
-    ax.text(x+w/2,y+h-0.28,title,ha='center',va='top',fontsize=tsize,fontweight='bold',color=ec)
+from matplotlib.patches import FancyBboxPatch
+plt.rcParams.update({'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans'})
+H=6.5
+fig,ax=plt.subplots(figsize=(12,H)); ax.set_xlim(0,12); ax.set_ylim(0,H); ax.axis('off')
+G='#3a7d1e'; GF='#f1f7ec'; B='#1f4e79'; BF='#edf3fb'; O='#b35c00'
+def cont(x,y,w,h,ec,fc,title):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.02,rounding_size=0.12',fc=fc,ec=ec,lw=1.8,ls='--'))
+    ax.text(x+0.15,y+h-0.12,title,color=ec,fontsize=14,fontweight='bold',va='top')
+def stage(x,y,w,h,num,title,lines,ec):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.02,rounding_size=0.08',fc='white',ec=ec,lw=1.6))
+    ax.text(x+w/2,y+h-0.12,f'({num}) {title}',ha='center',va='top',fontsize=12.3,fontweight='bold',color=ec)
     for i,l in enumerate(lines):
-        ax.text(x+0.18,y+h-0.74-i*sp,l,ha='left',va='top',fontsize=10.3)
-def arrow(x1,y1,x2,y2,c,lab=None,lx=None,ly=None,ha='center'):
-    ax.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle='-|>',mutation_scale=18,lw=2,color=c))
-    if lab: ax.text(lx,ly,lab,fontsize=10,color=c,ha=ha,va='center',fontweight='bold')
-# server
-box(7.35,1.6,5.45,5.0,'Aggregation server',[
- '1. Round 0: global scaler from client',
- '    statistics (n$_k$, Σx, Σx²) only',
- '2. Broadcast θ$^{t-1}$ and clipping bound C$^t$',
- '3. Weighted FedAvg of the protected',
- '    client updates',
- '4. Update C$^{t+1}$ from the aggregated noisy',
- '    clipped fraction (no raw update norms)',
- '5. Validation F1 → best round and threshold',
- '6. RDP accountant → (ε, δ) per hospital',
- '7. Selected model → hospitals for screening'],'#EEF4FB','#1F4E79')
-# clients
-ys=[5.6,2.95,0.15]
-names=['Hospital RS_1','Hospital RS_2','Hospital RS_K']
-for y,n in zip(ys,names):
-    box(0.15,y,4.3,2.45,n,['Local records (never leave the site)','Local imbalance handling',
-        '1 local epoch, Adam, batch 64','Protection before upload: clipping','+ Gaussian noise (AUP or FL-AUP-DP)'],'#F3F8EE','#38761D',tsize=11.5,sp=0.33)
-ax.text(2.3,2.78,'⋮',fontsize=22,ha='center',va='center',color='#38761D')
-for y in ys:
-    yc=y+1.22
-    arrow(7.3,yc+0.35,4.55,yc+0.35,'#1F4E79','θ$^{t-1}$, C$^{t}$',5.93,yc+0.58)
-    arrow(4.55,yc-0.3,7.3,yc-0.3,'#B45F06',r'$\tilde{\Delta}_k^t,\ \tilde{b}_k^t$',5.93,yc-0.53)
-ax.text(6.5,8.45,'Communication in every round t = 1, …, 50',ha='center',fontsize=12,fontweight='bold')
-ax.text(6.5,8.15,'server → hospital: global model θ$^{t-1}$ and clipping bound C$^t$     hospital → server: protected update and noisy clipped count',ha='center',fontsize=9.8,color='#444')
-ax.text(10.15,0.3,'Only model parameters and noisy aggregate statistics are exchanged;\nraw patient records stay inside each hospital.',
-        ha='center',va='center',fontsize=9.2,style='italic',color='#333')
-plt.savefig('figs/fig1_architecture.png',dpi=600,bbox_inches='tight'); print('ok')
+        ax.text(x+0.1,y+h-0.58-i*0.37,l,ha='left',va='top',fontsize=12.5)
+def arr(x1,y1,x2,y2,c,lw=2.4):
+    ax.annotate('',xy=(x2,y2),xytext=(x1,y1),arrowprops=dict(arrowstyle='-|>',color=c,lw=lw,mutation_scale=18))
+cont(0.05,3.45,11.9,3.0,G,GF,'Hospital k = 1, …, K  (patient records never leave the site)')
+w=2.78; y=3.55; h=2.5; xs=[0.15,3.12,6.09,9.06]
+stage(xs[0],y,w,h,1,'Preprocessing',['dedup, 70:10:20 split','share n$_k$, Σx, Σx² only','fed. z-score  (1)–(2)','one-hot, x ∈ R$^{15}$  (3)','SMOTE/weights (7)–(8)'],G)
+stage(xs[1],y,w,h,2,'Local training',['receive θ$^{t-1}$, C$^{t}$','MLP 15-64-32-1','Eqs. (10)–(12)','Adam, B = 64 (13)–(14)','one local epoch'],G)
+stage(xs[2],y,w,h,3,'Adaptive clipping',['AUP: clip Δ$_k$ to C$^t$','      Eqs. (15)–(16)','DP: clip each g$_i$ to C$^t$','      Eq. (20)','count ‖g$_i$‖ ≤ C$^t$'],G)
+stage(xs[3],y,w,h,4,'Perturbation',['AUP: + N(0, (zC$^t$/n$_k$)²)','      Eq. (17)','DP: + N(0, σ$_Δ^2$C$^{t2}$)','      Eqs. (20), (23)','noisy count c$_k$  (21)'],G)
+for i in range(3): arr(xs[i]+w+0.02,y+h/2,xs[i+1]-0.02,y+h/2,G)
+cont(0.05,0.05,11.9,2.75,B,BF,'Aggregation server')
+ys=0.15; hs=2.2; w2=3.78; xs2=[0.15,4.11,8.07]
+stage(xs2[2],ys,w2,hs,5,'Global aggregation',['θ$^t$ = θ$^{t-1}$ + Σ(n$_k$/n)Δ̃$_k^t$  (18)','AUP: C$^{t+1}$ from q$_{0.8}$  (19)','DP: C$^{t+1}$ from b̃$^t$  (21)–(22)','baselines  (25)–(27)'],B)
+stage(xs2[1],ys,w2,hs,6,'Privacy accounting',['RDP, sampled Gaussian  (24)','R·T$_k$ steps per hospital','→ (ε$_k$, δ = 10$^{-5}$)','federation: ε = max$_k$ ε$_k$'],B)
+stage(xs2[0],ys,w2,hs,7,'Model evaluation',['best round, τ on val.  (28)–(29)','Sens, Spec, F1, MCC  (30)–(32)','ECE (33), MIA (34), attacks','10 seeds, TOST (35); NHANES'],B)
+arr(xs2[2]-0.02,ys+hs/2,xs2[1]+w2+0.02,ys+hs/2,B); arr(xs2[1]-0.02,ys+hs/2,xs2[0]+w2+0.02,ys+hs/2,B)
+arr(10.45,3.53,10.45,2.82,O,2.8); ax.text(10.3,3.13,'upload Δ̃$_k^t$, c$_k^t$',color=O,fontsize=12.5,fontweight='bold',va='center',ha='right')
+arr(4.5,2.82,4.5,3.53,B,2.8); ax.text(4.65,3.13,'broadcast θ$^t$, C$^{t+1}$',color=B,fontsize=12.5,fontweight='bold',ha='left',va='center')
+ax.text(1.9,3.13,'repeat t = 1, …, R = 50',fontsize=12,style='italic',color='#333',ha='center',va='center')
+plt.savefig('figs/fig1_architecture.png',dpi=300,bbox_inches='tight',pad_inches=0.03); print('ok')
